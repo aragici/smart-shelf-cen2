@@ -55,10 +55,8 @@ public:
 
     float getZeroOffset() const { return zeroOffset_; }
 
-    // Cem'in 10 Hz moving-average ciktisini (W_net) buraya paslayacagiz.
-    // Gercek bir stok olayi olusursa true doner ve outEvent'i doldurur.
+   
     bool feedWeightSample(float w_net_g, uint32_t t_ms, StockEvent& outEvent) {
-        // 1) 7 orneklik Hampel/MAD kayan penceresi
         if (hCount_ < HAMPEL_WIN) {
             hBuf_[hCount_++] = w_net_g;
             if (hCount_ < HAMPEL_WIN) return false;
@@ -69,7 +67,6 @@ public:
 
         float filtered = applyHampelCenter();
 
-        // 2) 1.2 sn (12 ornek) varyans penceresi
         vBuf_[vIdx_] = filtered;
         vIdx_ = (vIdx_ + 1) % STABLE_WIN;
         if (vCount_ < STABLE_WIN) {
@@ -91,7 +88,6 @@ public:
             return false;
         }
 
-        // 3) Hareket sonrasi yeni kararli durum ve olay tespiti
         if (inMotion_) {
             stableCount_++;
             if (stableCount_ >= STABLE_WIN) {
@@ -125,7 +121,6 @@ public:
             return false;
         }
 
-        // 4) Auto-zero drift: raf uzun sure bos ve kararliysa sifir tabanini guncelle
         if (std::fabs(mean - zeroOffset_) <= EMPTY_BAND_G) {
             emptyStableCount_++;
             if (emptyStableCount_ >= DRIFT_WIN_SAMPLES) {
@@ -140,7 +135,6 @@ public:
         return false;
     }
 
-    // Aleyna ile kesinlesen JSON formatini uretir (device_ts null veya UTC ISO-8601)
     static void toJson(const StockEvent& ev, const char* deviceTsIsoOrNull, char* outBuf, size_t bufSize) {
         if (deviceTsIsoOrNull && deviceTsIsoOrNull[0] != '\0') {
             std::snprintf(

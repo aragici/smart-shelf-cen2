@@ -6,7 +6,7 @@
 
 struct QueuedEvent {
     StockEvent event;
-    char device_ts[28]; // UTC ISO-8601 veya bos ("") -> JSON'da null gider
+    char device_ts[28]; 
 };
 
 struct QueueMeta {
@@ -52,7 +52,6 @@ public:
 
         uint16_t writeSlot;
         if (meta_.count == MAX_EVENTS) {
-            // Tampon dolu: en eskisinin ustune yaz (drop-oldest)
             writeSlot = meta_.head;
             meta_.head = (meta_.head + 1) % MAX_EVENTS;
             meta_.overflowed = true;
