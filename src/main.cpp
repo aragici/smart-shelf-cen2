@@ -10,7 +10,7 @@
 // --- AYARLAR (Test ederken kendi Wi-Fi ve PC IP adresini yazacaksin) ---
 const char* WIFI_SSID = "WIFI_ADIN";
 const char* WIFI_PASS = "WIFI_SIFREN";
-const char* API_URL   = "http://192.168.1.100:5000/api/v1/events";
+const char* API_URL   = "http://192.168.1.100:5001/api/v1/events";
 const char* DEVICE_ID = "shelf-01";
 
 // 10 Hz ornekleme (100 ms) ve 2 saniyede bir kuyruk gonderim denemesi
