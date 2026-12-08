@@ -15,12 +15,11 @@ struct StockEvent {
     uint32_t t_ms;
     float delta_weight_g;
     int delta_count;
-    char status[16]; // "normal" veya "uncertain"
+    char status[16]; 
 };
 
 class SmartShelfCore {
 public:
-    // Sistem parametreleri (10 Hz, 50 g celik civata/somun)
     static constexpr float W0 = 50.0f;
     static constexpr float W_TOL = 15.0f;
     static constexpr float INT_TOL = 12.0f;
@@ -28,9 +27,9 @@ public:
     static constexpr int HAMPEL_WIN = 7;
     static constexpr int STABLE_WIN = 12;
 
-    // Bos raf sicaklik kaymasi (auto-zero drift) parametreleri
-    static constexpr float EMPTY_BAND_G = 10.0f;     // Sifira ±10g icindeyse raf bos sayilir
-    static constexpr int DRIFT_WIN_SAMPLES = 300;    // 10 Hz'de 30 sn kararli kalinca sifiri guncelle
+  
+    static constexpr float EMPTY_BAND_G = 10.0f;    
+    static constexpr int DRIFT_WIN_SAMPLES = 300;   
 
     SmartShelfCore(const char* devId, const char* bootId) {
         std::strncpy(deviceId_, devId, sizeof(deviceId_) - 1);
